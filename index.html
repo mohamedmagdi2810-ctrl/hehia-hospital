@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مستشفى ههيا المركزي | بوابة الخدمات والطوارئ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" id="brandLink">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="2.5" />
+            <path d="M18 9V27M9 18H27" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">مستشفى ههيا المركزي</span>
+          <span class="brand-sub">مديرية الشؤون الصحية بالشرقية</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="mainNav">
+        <button class="nav-link active" data-view="public" data-section="home">الرئيسية</button>
+        <button class="nav-link" data-view="public" data-section="departments">الأقسام</button>
+        <button class="nav-link" data-view="public" data-section="emergency">الطوارئ</button>
+        <button class="nav-link" data-view="guidelines" data-section="guidelinesTop">صفحة الإرشادات</button>
+      </nav>
+
+      <div class="nav-actions" id="navActions">
+        <button class="btn btn-outline-primary" id="openLoginBtn">دخول الإدارة والطاقم</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="appMain">
+    <!-- ==================== PUBLIC PATIENT PORTAL ==================== -->
+    <section id="publicPortal" class="portal active">
+      <!-- Hero Banner -->
+      <section class="hero" id="home">
+        <div class="container hero-inner">
+          <div class="hero-content">
+            <span class="hero-pill">بوابة الاستعلام اللحظي للمرضى</span>
+            <h1>أتوجه صح، اتشخص صح، اتعالج صح</h1>
+            <p class="hero-desc">
+              اعرف كل أقسام مستشفى ههيا المركزي، مواعيدها النهاردة، مكانها جوه المستشفى، وحالة الطوارئ والأسرة المتاحة قبل ما تتحرك من بيتك.
+            </p>
+            <div class="hero-cta-row">
+              <a href="tel:123" class="btn btn-ambulance" title="اتصال فوري بالإسعاف 123">
+                🚑 اطلب سيارة إسعاف حالاً (123)
+              </a>
+              <a href="#emergency" class="btn btn-emergency">
+                <span class="pulse-dot"></span>
+                الطوارئ تعمل الآن - 24 ساعة
+              </a>
+              <a href="#departments" class="btn btn-light">استعلم عن قسم أو خدمة</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live KPI Summary -->
+      <section class="stats-strip">
+        <div class="container">
+          <div class="stats-grid" id="publicStatsGrid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Search & Departments -->
+      <section class="section" id="departments">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>حالة الأقسام والعيادات الآن</h2>
+              <p class="section-sub">اسأل أو ابحث عن أي تخصص (مثلاً: أسنان، رمد، نسا، غسيل كلوي، حروق، تحاليل)</p>
+            </div>
+            <div class="search-box">
+              <input
+                type="search"
+                id="deptSearchInput"
+                placeholder="ابحث عن قسم، خدمة، أو مكان (مثال: رمد، أسنان، نسا)..."
+                aria-label="ابحث عن قسم أو خدمة"
+              />
+            </div>
+          </div>
+
+          <div class="filter-bar" id="deptFilterBar">
+            <button class="filter-chip active" data-filter="all">كل الأقسام</button>
+            <button class="filter-chip" data-filter="available">متاح الآن</button>
+            <button class="filter-chip" data-filter="busy">مزدحم</button>
+            <button class="filter-chip" data-filter="unavailable">غير متاح اليوم</button>
+            <button class="filter-chip" data-filter="24h">يعمل 24 ساعة</button>
+          </div>
+
+          <div class="departments-grid" id="publicDepartmentsGrid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Emergency Services Section -->
+      <section class="section section-alt" id="emergency">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="badge badge-danger">الاستقبال والطوارئ - الدور الأرضي</span>
+              <h2>الحالات والخدمات المقدمة في الطوارئ (24 ساعة)</h2>
+              <p class="section-sub">تفاصيل وشرح الحالات التي يستقبلها قسم الطوارئ على مدار الساعة</p>
+            </div>
+            <a href="tel:123" class="btn btn-ambulance">🚑 اطلب سيارة إسعاف حالاً (123)</a>
+          </div>
+
+          <div class="emergency-services-grid" id="emergencyServicesGrid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Triage & Waiting Guidelines Section -->
+      <section class="section" id="triage">
+        <div class="container">
+          <div class="triage-layout">
+            <!-- Triage Card -->
+            <div class="info-panel">
+              <div class="panel-header">
+                <h3>تصنيف حالات الطوارئ (Triage)</h3>
+                <p>الأولوية للحالات الأشد خطورة وليس لأسبقية الوصول</p>
+              </div>
+              <div class="triage-levels" id="triageLevelsList">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+
+            <!-- Waiting Guidelines Card -->
+            <div class="info-panel">
+              <div class="panel-header">
+                <h3>إرشادات الانتظار في الطوارئ</h3>
+                <p>4 خطوات بسيطة بتساعدنا نخدمك أسرع وبأمان</p>
+              </div>
+              <div class="guidelines-list" id="guidelinesList">
+                <!-- Rendered by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== DEDICATED GUIDELINES PAGE ==================== -->
+    <section id="guidelinesPortal" class="portal">
+      <div class="guidelines-hero" id="guidelinesTop">
+        <div class="container">
+          <span class="hero-pill">دليل المريض والمرافق</span>
+          <h1>إرشادات وتعليمات مستشفى ههيا المركزي</h1>
+          <p class="hero-desc" style="margin:0; opacity:0.9;">
+            صفحة مخصصة لتعريف كل مريض ومرافق بواجباته وما هو مطلوب منه داخل الاستقبال والطوارئ والأقسام لضمان سرعة العلاج وسلامة الجميع.
+          </p>
+        </div>
+      </div>
+
+      <div class="container portal-container">
+        <div class="duty-grid" id="patientDutiesGrid">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="triage-layout">
+          <div class="info-panel">
+            <div class="panel-header">
+              <h3>تصنيف حالات الطوارئ (Triage)</h3>
+              <p>الأولوية للحالات الأشد خطورة وليس لأسبقية الوصول</p>
+            </div>
+            <div class="triage-levels" id="guidelinesPageTriageList"></div>
+          </div>
+
+          <div class="info-panel">
+            <div class="panel-header">
+              <h3>خطوات الانتظار داخل الطوارئ</h3>
+              <p>التزامك بالخطوات دي بيساعد الطاقم الطبي يخدمك أسرع</p>
+            </div>
+            <div class="guidelines-list" id="guidelinesPageStepsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAFF PORTAL (DOCTORS & NURSES) ==================== -->
+    <section id="staffPortal" class="portal">
+      <div class="container portal-container">
+        <div class="portal-header">
+          <div>
+            <span class="badge badge-primary" id="staffRoleBadge">بوابة الطاقم الطبي</span>
+            <h2 id="staffWelcomeTitle">مرحباً بك في لوحة الطاقم الطبي</h2>
+            <p class="section-sub" id="staffSubTitle">إدارة المرضى، متابعة الحالات، وتحديث مواعيد وحالة الخدمات</p>
+          </div>
+          <div class="portal-header-actions">
+            <button class="btn btn-primary" id="staffAddPatientBtn">+ إضافة مريض جديد</button>
+            <button class="btn btn-outline-primary" id="staffAddServiceBtn">+ إضافة / تعديل خدمة</button>
+          </div>
+        </div>
+
+        <div class="tabs-bar" id="staffTabs">
+          <button class="tab-btn active" data-tab="staff-patients">متابعة المرضى</button>
+          <button class="tab-btn" data-tab="staff-schedule">جدول المناوبات (الأطباء والتمريض)</button>
+          <button class="tab-btn" data-tab="staff-departments">تحديث حالة الأقسام والمواعيد</button>
+          <button class="tab-btn" data-tab="staff-services">إدارة الخدمات الفرعية</button>
+        </div>
+
+        <!-- Tab 1: Patients -->
+        <div class="tab-panel active" id="tab-staff-patients">
+          <div class="toolbar">
+            <input type="search" id="staffPatientSearch" placeholder="ابحث باسم المريض أو القسم..." />
+            <select id="staffPatientDeptFilter">
+              <option value="all">كل الأقسام</option>
+            </select>
+            <select id="staffPatientStatusFilter">
+              <option value="all">كل الحالات</option>
+              <option value="waiting">في الانتظار</option>
+              <option value="in_exam">تحت الكشف</option>
+              <option value="admitted">محجوز بالقسم</option>
+              <option value="discharged">تم الخروج</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>المريض</th>
+                  <th>القسم</th>
+                  <th>درجة الخطورة (Triage)</th>
+                  <th>الحالة</th>
+                  <th>الملاحظات / العلامات الحيوية</th>
+                  <th>آخر تحديث</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="staffPatientsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Staff Shift Schedule (Added by Head Nurse / Nurse) -->
+        <div class="tab-panel" id="tab-staff-schedule">
+          <form class="card mb-12" id="shiftScheduleForm" style="margin-bottom:20px;">
+            <h3>إضافة / تحديث جدول مناوبة (بواسطة رئيسة التمريض / التمريض)</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="schedStaffSelect">الطبيب / الممرض</label>
+                <select id="schedStaffSelect" required></select>
+              </div>
+              <div class="form-group">
+                <label for="schedDeptSelect">القسم</label>
+                <select id="schedDeptSelect" required></select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="schedShiftSelect">الفترة / الشيفت</label>
+                <select id="schedShiftSelect" required>
+                  <option value="الصباحي (8 ص - 2 م)">الصباحي (8 ص - 2 م)</option>
+                  <option value="المسائي (2 م - 8 م)">المسائي (2 م - 8 م)</option>
+                  <option value="الليلي (8 م - 8 ص)">الليلي (8 م - 8 ص)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="schedAttendanceSelect">حالة التواجد الآن</label>
+                <select id="schedAttendanceSelect" required>
+                  <option value="present">حاضر / شغال الآن</option>
+                  <option value="absent">غائب / اعتذر عن المناوبة</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">إضافة للجدول وتحديث حالة التشغيل</button>
+          </form>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>الاسم</th>
+                  <th>الوظيفة</th>
+                  <th>القسم</th>
+                  <th>الشيفت</th>
+                  <th>الحالة</th>
+                  <th>أضيف بواسطة</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="staffScheduleTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Update Departments -->
+        <div class="tab-panel" id="tab-staff-departments">
+          <div class="staff-depts-grid" id="staffDepartmentsGrid"></div>
+        </div>
+
+        <!-- Tab 3: Manage Sub-services -->
+        <div class="tab-panel" id="tab-staff-services">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>الخدمة</th>
+                  <th>القسم التابع</th>
+                  <th>المكان</th>
+                  <th>المواعيد</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="staffServicesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN PORTAL (DIRECTOR) ==================== -->
+    <section id="adminPortal" class="portal">
+      <div class="container portal-container">
+        <div class="portal-header">
+          <div>
+            <span class="badge badge-dark">لوحة تحكم مدير المستشفى</span>
+            <h2>النظرة الشاملة لإدارة مستشفى ههيا المركزي</h2>
+            <p class="section-sub">متابعة الأرقام اللحظية، إشغال الأسرة، أداء الأقسام، وإدارة صلاحيات الأطباء والتمريض</p>
+          </div>
+          <div class="portal-header-actions">
+            <button class="btn btn-primary" id="adminAddUserBtn">+ إضافة مستخدم (طبيب / ممرض)</button>
+            <button class="btn btn-outline-danger" id="resetDemoDataBtn">إعادة ضبط بيانات النظام</button>
+          </div>
+        </div>
+
+        <!-- Executive KPIs -->
+        <div class="admin-kpi-grid" id="adminKpiGrid"></div>
+
+        <div class="tabs-bar" id="adminTabs">
+          <button class="tab-btn active" data-tab="admin-overview">تفاصيل الأقسام والإشغال</button>
+          <button class="tab-btn" data-tab="admin-attendance">الحضور والغياب بالمناوبة</button>
+          <button class="tab-btn" data-tab="admin-patients">سجل جميع المرضى</button>
+          <button class="tab-btn" data-tab="admin-users">الأطباء والتمريض والصلاحيات</button>
+        </div>
+
+        <!-- Tab 1: Overview & Drill-down -->
+        <div class="tab-panel active" id="tab-admin-overview">
+          <div class="admin-charts-row">
+            <div class="card">
+              <h3>نسبة إشغال الأسرة حسب القسم</h3>
+              <div id="occupancyBarsContainer" class="bars-list"></div>
+            </div>
+            <div class="card">
+              <h3>توزيع حالات الطوارئ والمرضى (Triage)</h3>
+              <div id="triageBreakdownContainer" class="bars-list"></div>
+            </div>
+          </div>
+
+          <h3 class="mt-24 mb-12">الدخول التفصيلي على الأقسام (مع نسبة التشغيل والأسرة)</h3>
+          <div class="admin-depts-grid" id="adminDepartmentsGrid"></div>
+        </div>
+
+        <!-- Tab: Attendance -->
+        <div class="tab-panel" id="tab-admin-attendance">
+          <div class="attendance-dept-grid" id="adminAttendanceGrid"></div>
+          <h3 class="mt-24 mb-12">جدول المناوبات التشغيلي (المسجل من رئيسة التمريض)</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>الاسم</th>
+                  <th>الوظيفة</th>
+                  <th>القسم</th>
+                  <th>الشيفت</th>
+                  <th>الحالة</th>
+                  <th>أضيف بواسطة</th>
+                </tr>
+              </thead>
+              <tbody id="adminScheduleTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: All Patients -->
+        <div class="tab-panel" id="tab-admin-patients">
+          <div class="toolbar">
+            <input type="search" id="adminPatientSearch" placeholder="ابحث باسم المريض أو القسم..." />
+            <button class="btn btn-primary" id="adminAddPatientBtn">+ تسجيل مريض</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>المريض</th>
+                  <th>السن</th>
+                  <th>القسم</th>
+                  <th>التصنيف</th>
+                  <th>الحالة</th>
+                  <th>بواسطة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="adminPatientsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: Users & Permissions -->
+        <div class="tab-panel" id="tab-admin-users">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>الاسم</th>
+                  <th>اسم المستخدم</th>
+                  <th>الدور / الصلاحية</th>
+                  <th>القسم المختص</th>
+                  <th>الحالة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="adminUsersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>مستشفى ههيا المركزي</strong> — شارع أحمد عرابي، بجوار مجلس مدينة ههيا، محافظة الشرقية
+      </div>
+      <div class="footer-contacts">
+        <span>تليفون: <a href="tel:0552564363">0552564363</a> / <a href="tel:0552564340">0552564340</a></span>
+        <span class="sep">•</span>
+        <span>الإسعاف: <a href="tel:123">123</a></span>
+      </div>
+      <div class="footer-dev">
+        © 2026 مستشفي ههيا المركزي . جميع الحقوق محفوظة. تم التطوير بواسطة
+        <a href="mailto:mohamed_magdii@bk.ru?subject=تواصل بخصوص موقع مستشفى ههيا المركزي">Mohamed Magdi</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Login Modal -->
+  <div class="modal-backdrop" id="loginModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>تسجيل الدخول للإدارة والطاقم الطبي</h3>
+        <button class="modal-close" data-close-modal="loginModal" aria-label="إغلاق">&times;</button>
+      </div>
+      <form id="loginForm" class="modal-body">
+        <div class="form-group">
+          <label for="loginUsername">اسم المستخدم</label>
+          <input type="text" id="loginUsername" required placeholder="مثال: admin أو dr.ahmed" autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">كلمة المرور</label>
+          <input type="password" id="loginPassword" required placeholder="أدخل كلمة المرور" autocomplete="current-password" />
+        </div>
+        <div class="form-error" id="loginError"></div>
+        <button type="submit" class="btn btn-primary btn-block">دخول</button>
+
+        <div class="demo-accounts-box">
+          <div class="demo-title">دخول سريع حسب الوظيفة (اضغط للتعبئة):</div>
+          <div class="demo-chips">
+            <button type="button" class="demo-chip" data-user="admin" data-pass="123">د. هبة الضريبي (المديرة)</button>
+            <button type="button" class="demo-chip" data-user="head.nurse" data-pass="123">رئيسة التمريض</button>
+            <button type="button" class="demo-chip" data-user="doctor" data-pass="123">طبيب مناوب</button>
+            <button type="button" class="demo-chip" data-user="nurse" data-pass="123">تمريض</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Department Details Modal (Public & Admin Drilldown) -->
+  <div class="modal-backdrop" id="deptDetailModal" aria-hidden="true">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="deptDetailTitle">تفاصيل القسم</h3>
+        <button class="modal-close" data-close-modal="deptDetailModal" aria-label="إغلاق">&times;</button>
+      </div>
+      <div class="modal-body" id="deptDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Patient Modal -->
+  <div class="modal-backdrop" id="patientModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="patientModalTitle">تسجيل مريض جديد</h3>
+        <button class="modal-close" data-close-modal="patientModal" aria-label="إغلاق">&times;</button>
+      </div>
+      <form id="patientForm" class="modal-body">
+        <input type="hidden" id="patientIdInput" />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="patientNameInput">اسم المريض</label>
+            <input type="text" id="patientNameInput" required placeholder="الاسم ثلاثي" />
+          </div>
+          <div class="form-group">
+            <label for="patientAgeInput">السن</label>
+            <input type="number" id="patientAgeInput" min="0" max="120" required placeholder="مثال: 35" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="patientDeptInput">القسم</label>
+            <select id="patientDeptInput" required></select>
+          </div>
+          <div class="form-group">
+            <label for="patientTriageInput">تصنيف الخطورة (Triage)</label>
+            <select id="patientTriageInput" required>
+              <option value="critical">حالة حرجة (فورية - أحمر)</option>
+              <option value="urgent">حالة طارئة (عاجلة - برتقالي)</option>
+              <option value="moderate">حالة متوسطة (هامة - أصفر)</option>
+              <option value="stable" selected>حالة مستقرة (أقل استعجالاً - أخضر)</option>
+              <option value="routine">حالة غير طارئة (روتينية - أزرق)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="patientStatusInput">حالة المريض الحالية</label>
+          <select id="patientStatusInput" required>
+            <option value="waiting">في الانتظار</option>
+            <option value="in_exam">تحت الكشف</option>
+            <option value="admitted">محجوز بالقسم</option>
+            <option value="discharged">تم الخروج</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="patientNotesInput">الملاحظات الطبية / العلامات الحيوية</label>
+          <textarea id="patientNotesInput" rows="3" placeholder="مثال: الضغط 130/85، يحتاج أشعة..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">حفظ البيانات</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add/Edit Service Modal -->
+  <div class="modal-backdrop" id="serviceModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="serviceModalTitle">إضافة / تعديل خدمة</h3>
+        <button class="modal-close" data-close-modal="serviceModal" aria-label="إغلاق">&times;</button>
+      </div>
+      <form id="serviceForm" class="modal-body">
+        <input type="hidden" id="serviceIdInput" />
+        <div class="form-group">
+          <label for="serviceNameInput">اسم الخدمة</label>
+          <input type="text" id="serviceNameInput" required placeholder="مثال: عيادة الأسنان المسائية" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="serviceDeptInput">القسم التابع</label>
+            <select id="serviceDeptInput" required></select>
+          </div>
+          <div class="form-group">
+            <label for="serviceStatusInput">الحالة</label>
+            <select id="serviceStatusInput" required>
+              <option value="available">متاحة</option>
+              <option value="busy">مزدحمة</option>
+              <option value="unavailable">غير متاحة</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="serviceHoursInput">المواعيد</label>
+            <input type="text" id="serviceHoursInput" required placeholder="مثال: 9 ص - 2 م" />
+          </div>
+          <div class="form-group">
+            <label for="serviceLocationInput">المكان</label>
+            <input type="text" id="serviceLocationInput" required placeholder="مثال: العيادات - الدور الأول" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">حفظ الخدمة</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add User Modal (Admin Only) -->
+  <div class="modal-backdrop" id="userModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>إضافة حساب جديد (طبيب / ممرض)</h3>
+        <button class="modal-close" data-close-modal="userModal" aria-label="إغلاق">&times;</button>
+      </div>
+      <form id="userForm" class="modal-body">
+        <div class="form-group">
+          <label for="newUserFullName">الاسم الكامل</label>
+          <input type="text" id="newUserFullName" required placeholder="مثال: د. محمد حسن" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="newUsername">اسم المستخدم</label>
+            <input type="text" id="newUsername" required placeholder="مثال: dr.mohamed" />
+          </div>
+          <div class="form-group">
+            <label for="newPassword">كلمة المرور</label>
+            <input type="text" id="newPassword" required placeholder="كلمة المرور" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="newUserRole">الصلاحية</label>
+            <select id="newUserRole" required>
+              <option value="doctor">طبيب</option>
+              <option value="nurse">ممرض / ممرضة</option>
+              <option value="admin">مدير</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="newUserDept">القسم المختص</label>
+            <select id="newUserDept" required></select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">إنشاء الحساب</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="js/users.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
